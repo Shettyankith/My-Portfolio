@@ -29,6 +29,8 @@
 
     html {
       scroll-behavior: smooth;
+      width: 100vw !important;
+      height: 100vh !important;
     }
 
     body {
@@ -38,6 +40,8 @@
       font-size: 16px;
       line-height: 1.7;
       overflow-x: hidden;
+      width: 100vw !important;
+      height: 100vh !important;
     }
 
     /* noise overlay */
@@ -106,6 +110,8 @@
     .nav-links a:hover {
       color: var(--accent);
     }
+
+    
 
     /* HERO */
     .hero {
@@ -702,14 +708,42 @@
   align-items: center;
   margin-top: auto !important;
 }
+
+.menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(8, 12, 16, 0.95);
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
   </style>
 </head>
 
 <body>
-
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
-  <nav>
+  <!-- <nav>
     <a href="/" class="nav-logo">AS_</a>
     <ul class="nav-links">
       <li><a href="#about">about</a></li>
@@ -718,8 +752,24 @@
       <li><a href="#certifications">certs</a></li>
       <li><a href="#contact">contact</a></li>
     </ul>
-  </nav>
+  </nav> -->
 
+
+  <nav>
+    <a href="#" class="nav-logo">AS_</a>
+  
+    <div class="menu-toggle" id="menu-toggle">
+      ☰
+    </div>
+  
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
   <!-- HERO -->
   <div class="hero">
     <p class="hero-tag">// available for opportunities</p>
@@ -1268,6 +1318,29 @@
   </footer>
 
   <script>
+   const toggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+toggle.addEventListener("click", (e) => {
+  e.stopPropagation();
+  navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+  });
+});
+
+document.addEventListener("click", (e) => {
+  if (
+    !navLinks.contains(e.target) &&
+    !toggle.contains(e.target)
+  ) {
+    navLinks.classList.remove("active");
+  }
+});
+
     // cursor
     const cur = document.getElementById('cursor'), ring = document.getElementById('cursorRing');
     document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; });
