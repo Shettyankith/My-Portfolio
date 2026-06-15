@@ -1,378 +1,1285 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Jayanth Kumar Atagara — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --bg:#080c10;
-  --surface:#0e1318;
-  --surface2:#141b22;
-  --border:#1e2a35;
-  --accent:#00d4ff;
-  --accent2:#7c3aed;
-  --text:#e8edf2;
-  --muted:#5a7080;
-  --green:#00e5a0;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankith Shetty — Portfolio</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #080c10;
+      --surface: #0e1318;
+      --surface2: #141b22;
+      --border: #1e2a35;
+      --accent: #00d4ff;
+      --accent2: #7c3aed;
+      --text: #e8edf2;
+      --muted: #5a7080;
+      --green: #00e5a0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* grid bg lines */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(8, 12, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 2rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.35s forwards;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.5s forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.65s forwards;
+    }
+
+    .btn {
+      padding: 0.7rem 1.6rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: #00eaff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 212, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      opacity: 0;
+      animation: fadeUp 0.6s 1s forwards;
+    }
+
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--muted);
+    }
+
+    /* SECTIONS */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 3rem;
+      line-height: 1.1;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 0 auto;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+    }
+
+    .about-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--accent);
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(0, 212, 255, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .project-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .project-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      letter-spacing: 0.1em;
+    }
+
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      padding: 0.25rem 0.7rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 0.75rem;
+      font-family: 'DM Mono', monospace;
+      color: var(--muted);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-family: 'DM Mono', monospace;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: gap 0.2s;
+    }
+
+    .project-link:hover {
+      gap: 0.6rem;
+    }
+
+    .project-link svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* SKILLS */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .skills-group h3 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-bar {
+      margin-bottom: 1.2rem;
+    }
+
+    .skill-bar-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-name {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .skill-pct {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .soft-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .soft-tag {
+      padding: 0.4rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .soft-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* CERTIFICATIONS */
+    .certs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem 2rem;
+      transition: border-color 0.2s;
+    }
+
+    .cert-item:hover {
+      border-color: rgba(0, 212, 255, 0.3);
+    }
+
+    .cert-dot {
+      margin-top: 0.6rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      height:"fit-content"
+    }
+
+    .cert-info h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .cert-info ul,li {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .cert-info p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* CONTACT */
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-text p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .contact-link:hover {
+      color: var(--accent);
+    }
+
+    .contact-link svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: var(--muted);
+    }
+
+    .contact-form textarea {
+      min-height: 130px;
+    }
+
+    .contact-form button {
+      align-self: flex-start;
+    }
+
+    /* FOOTER */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* CURSOR DOT */
+    .cursor {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s;
+    }
+
+    .cursor-ring {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 212, 255, 0.4);
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all 0.15s ease;
+    }
+
+    @media(max-width:768px) {
+
+      .about-grid,
+      .skills-layout,
+      .contact-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      nav {
+        padding: 1rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+    }
+
+    .linkDiv {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 }
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;}
-
-/* noise overlay */
-body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:0.4;pointer-events:none;z-index:0;}
-
-/* grid bg lines */
-body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.3;pointer-events:none;z-index:0;}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(8,12,16,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
-.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:0.05em;color:var(--accent);}
-.nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:0.85rem;font-family:'DM Mono',monospace;letter-spacing:0.05em;transition:color 0.2s;}
-.nav-links a:hover{color:var(--accent);}
-
-/* HERO */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 2rem 4rem;max-width:1100px;margin:0 auto;position:relative;z-index:1;}
-.hero-tag{font-family:'DM Mono',monospace;font-size:0.8rem;color:var(--accent);letter-spacing:0.15em;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.6s 0.2s forwards;}
-.hero h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:800;line-height:1.0;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.6s 0.35s forwards;}
-.hero h1 span{display:block;color:var(--accent);}
-.hero-desc{max-width:520px;color:var(--muted);font-size:1.05rem;line-height:1.8;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.6s 0.5s forwards;}
-.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.6s 0.65s forwards;}
-.btn{padding:0.7rem 1.6rem;border-radius:4px;font-size:0.85rem;font-family:'DM Mono',monospace;letter-spacing:0.05em;text-decoration:none;transition:all 0.2s;cursor:pointer;border:none;}
-.btn-primary{background:var(--accent);color:#000;font-weight:500;}
-.btn-primary:hover{background:#00eaff;transform:translateY(-2px);}
-.btn-outline{background:transparent;color:var(--accent);border:1px solid var(--accent);}
-.btn-outline:hover{background:rgba(0,212,255,0.08);transform:translateY(-2px);}
-
-.hero-scroll{position:absolute;bottom:2.5rem;left:2rem;display:flex;align-items:center;gap:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;opacity:0;animation:fadeUp 0.6s 1s forwards;}
-.scroll-line{width:40px;height:1px;background:var(--muted);}
-
-/* SECTIONS */
-section{position:relative;z-index:1;padding:6rem 2rem;max-width:1100px;margin:0 auto;}
-.section-label{font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.5rem;}
-.section-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:3rem;line-height:1.1;}
-.divider{width:100%;height:1px;background:var(--border);margin:0 auto;}
-
-/* ABOUT */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
-.about-text p{color:var(--muted);margin-bottom:1rem;font-size:1rem;}
-.about-text p strong{color:var(--text);}
-.about-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;transition:border-color 0.2s;}
-.stat-card:hover{border-color:var(--accent);}
-.stat-num{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:var(--accent);line-height:1;}
-.stat-label{font-size:0.8rem;color:var(--muted);margin-top:0.3rem;font-family:'DM Mono',monospace;}
-
-/* PROJECTS */
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;}
-.project-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:2rem;position:relative;overflow:hidden;transition:all 0.3s;cursor:default;}
-.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
-.project-card:hover{border-color:rgba(0,212,255,0.3);transform:translateY(-4px);}
-.project-card:hover::before{transform:scaleX(1);}
-.project-num{font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--muted);margin-bottom:1rem;letter-spacing:0.1em;}
-.project-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:0.75rem;color:var(--text);}
-.project-desc{color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem;}
-.project-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;}
-.tag{padding:0.25rem 0.7rem;background:var(--surface2);border:1px solid var(--border);border-radius:3px;font-size:0.75rem;font-family:'DM Mono',monospace;color:var(--muted);}
-.project-link{display:inline-flex;align-items:center;gap:0.4rem;color:var(--accent);font-size:0.82rem;font-family:'DM Mono',monospace;text-decoration:none;letter-spacing:0.05em;transition:gap 0.2s;}
-.project-link:hover{gap:0.6rem;}
-.project-link svg{width:14px;height:14px;}
-
-/* SKILLS */
-.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
-.skills-group h3{font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--accent);letter-spacing:0.15em;margin-bottom:1.5rem;}
-.skill-bar{margin-bottom:1.2rem;}
-.skill-bar-top{display:flex;justify-content:space-between;margin-bottom:0.4rem;}
-.skill-name{font-size:0.9rem;color:var(--text);}
-.skill-pct{font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--muted);}
-.bar-track{height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
-.bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(0.4,0,0.2,1);}
-.soft-skills{display:flex;flex-wrap:wrap;gap:0.6rem;}
-.soft-tag{padding:0.4rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:4px;font-size:0.82rem;color:var(--muted);transition:all 0.2s;}
-.soft-tag:hover{border-color:var(--accent);color:var(--accent);}
-
-/* CERTIFICATIONS */
-.certs-list{display:flex;flex-direction:column;gap:1rem;}
-.cert-item{display:flex;align-items:center;gap:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem 2rem;transition:border-color 0.2s;}
-.cert-item:hover{border-color:rgba(0,212,255,0.3);}
-.cert-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex-shrink:0;}
-.cert-info h4{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:0.2rem;}
-.cert-info p{font-size:0.82rem;color:var(--muted);font-family:'DM Mono',monospace;}
-
-/* CONTACT */
-.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
-.contact-text p{color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:2rem;}
-.contact-links{display:flex;flex-direction:column;gap:1rem;}
-.contact-link{display:flex;align-items:center;gap:0.75rem;color:var(--muted);text-decoration:none;font-family:'DM Mono',monospace;font-size:0.85rem;transition:color 0.2s;}
-.contact-link:hover{color:var(--accent);}
-.contact-link svg{width:18px;height:18px;flex-shrink:0;}
-.contact-form{display:flex;flex-direction:column;gap:1rem;}
-.contact-form input,.contact-form textarea{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:0.85rem 1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;resize:none;}
-.contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent);}
-.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--muted);}
-.contact-form textarea{min-height:130px;}
-.contact-form button{align-self:flex-start;}
-
-/* FOOTER */
-footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2rem;text-align:center;font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--muted);}
-footer span{color:var(--accent);}
-
-/* ANIMATIONS */
-@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
-.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease;}
-.reveal.visible{opacity:1;transform:none;}
-
-/* CURSOR DOT */
-.cursor{width:8px;height:8px;border-radius:50%;background:var(--accent);position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;}
-.cursor-ring{width:32px;height:32px;border-radius:50%;border:1px solid rgba(0,212,255,0.4);position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease;}
-
-@media(max-width:768px){
-  .about-grid,.skills-layout,.contact-inner{grid-template-columns:1fr;}
-  .hero h1{font-size:3rem;}
-  nav{padding:1rem;}
-  .nav-links{gap:1rem;}
-}
-</style>
+  </style>
 </head>
+
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <nav>
+    <div class="nav-logo">AS_</div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#certifications">certs</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </nav>
 
-<nav>
-  <div class="nav-logo">JK_</div>
-  <ul class="nav-links">
-    <li><a href="#about">about</a></li>
-    <li><a href="#projects">projects</a></li>
-    <li><a href="#skills">skills</a></li>
-    <li><a href="#certifications">certs</a></li>
-    <li><a href="#contact">contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-  <p class="hero-tag">// available for opportunities</p>
-  <h1>Jayanth Kumar<span>Atagara.</span></h1>
-  <p class="hero-desc">Engineering graduate building responsive, user-friendly web applications. Passionate about clean code, scalable solutions, and continuous growth.</p>
-  <div class="hero-cta">
-    <a href="#projects" class="btn btn-primary">View Projects</a>
-    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-tag">// available for opportunities</p>
+    <h1>Ankith<span>Shetty.</span></h1>
+    <p class="hero-desc">Frontend Developer with 1+ year of experience building scalable and responsive web applications
+      using React.js and modern web technologies. Passionate about clean code, user-focused interfaces, and continuous
+      learning.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      scroll to explore
+    </div>
   </div>
-  <div class="hero-scroll">
-    <div class="scroll-line"></div>
-    scroll to explore
-  </div>
-</div>
 
-<div class="divider"></div>
+  <div class="divider"></div>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="reveal">
-    <p class="section-label">// 01 — about me</p>
-    <h2 class="section-title">Who I Am</h2>
-  </div>
-  <div class="about-grid reveal">
-    <div class="about-text">
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="reveal">
+      <p class="section-label">// 01 — about me</p>
+      <h2 class="section-title">Who I Am</h2>
+    </div>
+    <div class="about-grid reveal">
+      <!-- <div class="about-text">
       <p>I'm a <strong>B.Tech graduate in Electronics & Communication Engineering</strong> from St. John's College of Engineering and Technology (2020–2024), with a CGPA of 7.12.</p>
       <p>I specialize in building <strong>responsive web applications</strong> using modern frontend technologies. From food delivery platforms to IoT systems, I enjoy turning ideas into polished digital experiences.</p>
       <p>Quick learner. Team player. Always adapting to new challenges and technologies.</p>
-    </div>
-    <div class="about-stat-grid">
-      <div class="stat-card">
-        <div class="stat-num">3+</div>
-        <div class="stat-label">projects built</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">7.12</div>
-        <div class="stat-label">CGPA</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">2+</div>
-        <div class="stat-label">certifications</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">∞</div>
-        <div class="stat-label">curiosity</div>
-      </div>
-    </div>
-  </div>
-</section>
+    </div> -->
+      <div class="about-text">
+        <p>I'm a <strong>B.Tech graduate in Computer Science Engineering</strong> from Srinivas University Institute of
+          Engineering & Technology, Mangalore.</p>
 
-<div class="divider"></div>
+        <p>I have 1+ year of experience as a <strong>Frontend Developer</strong>, working with <strong>React.js,
+            Next.js, TypeScript</strong>, and modern web technologies to develop scalable and responsive applications.
+        </p>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="reveal">
-    <p class="section-label">// 02 — projects</p>
-    <h2 class="section-title">What I've Built</h2>
-  </div>
-  <div class="projects-grid reveal">
-    <div class="project-card">
-      <div class="project-num">01 / web</div>
-      <div class="project-title">Fusion Meals</div>
-      <p class="project-desc">A food delivery platform UI enabling users to explore restaurants, menus, and customise orders. Features search, category filtering, and a structured responsive layout.</p>
-      <div class="project-tags">
-        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Bootstrap 4.5</span><span class="tag">JavaScript</span>
+        <p>At Code Matrix Software Limited, I contributed to production-level projects including a Budget Management
+          Dashboard and a Travel Booking platform by building reusable UI components, integrating APIs, and optimizing
+          application performance.</p>
+
+        <p>I also have working knowledge of backend technologies like <strong>Node.js, MongoDB, PostgreSQL, and TypeORM,
+          </strong> and I’m continuously learning to grow as a full-stack developer.</p>
       </div>
-      <a href="https://jayanth-kumar-a.github.io/Fusion-Meals/" target="_blank" class="project-link">
+      <div class="about-stat-grid">
+        <div class="stat-card">
+          <div class="stat-num">1+</div>
+          <div class="stat-label">Years of Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Production Applications</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">14+</div>
+          <div class="stat-label">Technologies Worked</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Features Delivered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">9.12</div>
+          <div class="stat-label">CGPA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPERIENCE -->
+  <section id="certifications">
+    <div class="reveal">
+      <p class="section-label">// 02 — Experience</p>
+      <h2 class="section-title">My Journey</h2>
+    </div>
+    <div class="certs-list reveal">
+      <div class="cert-item">
+        <div class="cert-dot"></div>
+        <div class="cert-info">
+          <h3>Junior Frontend Developer  |  Code Matrix Software Limited</h3>
+          <p>February  2025 - March 2026</p>
+          <ul>
+            <li>
+              Responsible for building features from scratch based on Figma designs, ensuring a clean, responsive, and intuitive user interface using React, TypeScript, and Material UI.
+            </li>
+            <li>
+              Integrating RESTful APIs to connect frontend components with backend services, and collaborating closely with the design and backend teams to align technical implementation with business requirements.
+            </li>
+            <li>
+              Managing the Git repository, maintaining clean commit history, and following Agile development practices to deliver incremental improvements.
+            </li>
+            <li>
+              Addressing and resolving issues identified by testers, while adhering to clean code principles and best practices.
+            </li>
+            <li>
+              Utilizing Context API and Redux for effective state management, and implementing role-based access control to ensure secure and personalized user experiences.
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-dot"></div>
+        <div class="cert-info">
+          <h3>Frontend Developer Intern |  Connectia Technology</h3>
+          <p>May 2025- July 2025</p>
+          <ul>
+            <li>
+              Developed and maintained responsive web interfaces using React.js, enhancing user experience and engagement across multiple projects.</li>
+            <li>
+              Collaborated closely with designers and backend developers to implement seamless, visually appealing UI components. </li>
+            <li>
+              Optimized page load times using advanced JavaScript techniques, contributing to a 15% boost in website traffic. </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="reveal">
+      <p class="section-label">// 03 — projects</p>
+      <h2 class="section-title">What I've Built</h2>
+    </div>
+    <div class="projects-grid reveal">
+      <div class="project-card">
+        <div class="project-num">01 / Company Project</div>
+        <div class="project-title">Budget Management Dashboard</div>
+        <p class="project-desc">
+          Developed an enterprise-level Budget Management Dashboard for Christ University to streamline budget planning,
+          approvals, and tracking across departments. The application featured role-based access control, hierarchical
+          approval workflows, dynamic data tables, dashboard analytics, and REST API integration.
+        </p>
+        <div class="project-tags">
+          <span class="tag">React.js</span><span class="tag">SCSS</span><span class="tag">Typescript</span><span
+            class="tag">Material UI</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span>
+        </div>
+        <!-- <a href="https://jayanth-kumar-a.github.io/Fusion-Meals/" target="_blank" class="project-link">
         View live
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-      </a>
+      </a> -->
+      </div>
+      <div class="project-card">
+        <div class="project-num">02 / Company Project</div>
+        <div class="project-title">Zenvoya</div>
+        <p class="project-desc">
+          Contributed to the development of Zenvoya, an AI-powered travel planning platform that helps users create
+          personalized itineraries, discover destinations, and book flights and hotels seamlessly. Built responsive UI
+          components, integrated REST APIs, and enhanced the overall user experience using React.js and modern frontend
+          technologies.
+        </p>
+        <div class="project-tags">
+          <span class="tag">React.js</span><span class="tag">SCSS</span><span class="tag">Typescript</span><span
+            class="tag">Tanstack Query</span><span class="tag">Java</span><span class="tag">Springboot</span><span
+            class="tag">PostgreSQL</span>
+        </div>
+        <a href="https://zenvoya.ai/" target="_blank" class="project-link">
+          View live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+      </div>
+      <div class="project-card">
+        <div class="project-num">03 / Company Project</div>
+        <div class="project-title">Travel By Ride</div>
+        <p class="project-desc">
+          Developed Travel By Ride (TBR), a ride-sharing platform that allows users to create, browse, and join rides
+          seamlessly. Built responsive interfaces, integrated APIs, and implemented features like authentication and
+          ride management using Next.js and modern web technologies.</p>
+        <div class="project-tags">
+          <span class="tag">Next.js</span><span class="tag">SCSS</span><span class="tag">Typescript</span><span
+            class="tag">Tanstack Query</span><span class="tag">Java</span><span class="tag">Springboot</span><span
+            class="tag">PostgreSQL</span>
+        </div>
+        <a href="https://www.travelbyride.com/" target="_blank" class="project-link">
+          View live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">04 / Personal Project</div>
+        <div class="project-title">DigiMart</div>
+        <p class="project-desc">
+          Developed DigiMart, an e-commerce platform for digital devices with secure authentication and seamless product
+          browsing. Built responsive user interfaces and integrated backend services to ensure smooth shopping and user
+          experience.
+        </p>
+        <div class="project-tags">
+          <span class="tag">React.js</span><span class="tag">Tailwind CSS</span><span class="tag">Javascript</span><span
+            class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span>
+        </div>
+        <div class="linkDiv">
+          <a href="https://digi-mart-client.onrender.com/" target="_blank" class="project-link">
+            View live
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17L17 7M17 7H7M17 7v10" />
+            </svg>
+          </a>
+          <a href="https://github.com/Shettyankith/DigiMart" target="_blank" class="project-link">
+            Git Repo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17L17 7M17 7H7M17 7v10" />
+            </svg>
+          </a>
+        </div>
+      
     </div>
+
     <div class="project-card">
-      <div class="project-num">02 / web</div>
-      <div class="project-title">Blaze Fit Smartwatch Pro</div>
-      <p class="project-desc">A fully responsive product landing page for a smartwatch. Showcases highlights, pricing, and scroll-based UI interactions that simulate an e-commerce experience.</p>
+      <div class="project-num">05 / Personal Project</div>
+      <div class="project-title">Angel Pool</div>
+      <p class="project-desc">
+        Developed a responsive job portal platform connecting job seekers and employers with seamless job posting and
+        application features. Built secure backend functionalities and user-friendly interfaces to ensure smooth user
+        experience. </p>
       <div class="project-tags">
-        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+        <span class="tag">React.js</span><span class="tag">Tailwind CSS</span><span class="tag">Javascript</span><span
+          class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span>
       </div>
-      <a href="https://jayanth-kumar-a.github.io/Blaze-Fit-Smartwatch-Pro/" target="_blank" class="project-link">
-        View live
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-      </a>
+      <div class="linkDiv">
+        <a href="https://angel-pool.onrender.com/" target="_blank" class="project-link">
+          View live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+        <a href="https://github.com/Shettyankith/Angel-Pool" target="_blank" class="project-link">
+          Git Repo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+      </div>
     </div>
+
     <div class="project-card">
-      <div class="project-num">03 / iot</div>
-      <div class="project-title">Watch Bot</div>
-      <p class="project-desc">Real-time intruder detection system using a PIR sensor, Raspberry Pi, and Telegram Bot API for instant alerts. Google Cloud handles secure video storage and retrieval.</p>
+      <div class="project-num">06 / Personal Project</div>
+      <div class="project-title">GyaanYug</div>
+      <p class="project-desc">
+        Developed an educational platform focused on promoting learning accessibility in rural villages. Built
+        interactive features and responsive interfaces to manage and showcase educational resources effectively.</p>
       <div class="project-tags">
-        <span class="tag">Raspberry Pi</span><span class="tag">Python</span><span class="tag">Telegram API</span><span class="tag">Google Cloud</span>
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Javascript</span>
       </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="reveal">
-    <p class="section-label">// 03 — skills</p>
-    <h2 class="section-title">What I Know</h2>
-  </div>
-  <div class="skills-layout reveal" id="skillsLayout">
-    <div class="skills-group">
-      <h3>// technical stack</h3>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">HTML & CSS</span><span class="skill-pct">90%</span></div><div class="bar-track"><div class="bar-fill" data-pct="0.90"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">JavaScript</span><span class="skill-pct">80%</span></div><div class="bar-track"><div class="bar-fill" data-pct="0.80"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">React.js</span><span class="skill-pct">75%</span></div><div class="bar-track"><div class="bar-fill" data-pct="0.75"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">Bootstrap</span><span class="skill-pct">85%</span></div><div class="bar-track"><div class="bar-fill" data-pct="0.85"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">Java</span><span class="skill-pct">70%</span></div><div class="bar-track"><div class="bar-fill" data-pct="0.70"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">MySQL</span><span class="skill-pct">72%</span></div><div class="bar-track"><div class="bar-fill" data-pct="0.72"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">GitHub</span><span class="skill-pct">80%</span></div><div class="bar-track"><div class="bar-fill" data-pct="0.80"></div></div></div>
-    </div>
-    <div class="skills-group">
-      <h3>// soft skills</h3>
-      <div class="soft-skills">
-        <span class="soft-tag">Problem Solving</span>
-        <span class="soft-tag">Team Collaboration</span>
-        <span class="soft-tag">Communication</span>
-        <span class="soft-tag">Adaptability</span>
-        <span class="soft-tag">Logical Thinking</span>
-        <span class="soft-tag">Quick Learner</span>
-        <span class="soft-tag">Attention to Detail</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-  <div class="reveal">
-    <p class="section-label">// 04 — certifications</p>
-    <h2 class="section-title">Credentials</h2>
-  </div>
-  <div class="certs-list reveal">
-    <div class="cert-item">
-      <div class="cert-dot"></div>
-      <div class="cert-info">
-        <h4>NPTEL — National Programme on Technology Enhanced Learning</h4>
-        <p>IIT-backed online certification programme</p>
-      </div>
-    </div>
-    <div class="cert-item">
-      <div class="cert-dot"></div>
-      <div class="cert-info">
-        <h4>Full Stack Web Development</h4>
-        <p>TAP Academy</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="reveal">
-    <p class="section-label">// 05 — contact</p>
-    <h2 class="section-title">Let's Connect</h2>
-  </div>
-  <div class="contact-inner reveal">
-    <div>
-      <p class="contact-text" style="color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:2rem;">Open to full-time roles, freelance projects, and collaborations. Drop me a message and I'll get back to you soon.</p>
-      <div class="contact-links">
-        <a href="mailto:jayanthkumaratagara@gmail.com" class="contact-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-          jayanthkumaratagara@gmail.com
+      <div class="linkDiv">
+        <a href="https://gyaanyug-cd8d.onrender.com/" target="_blank" class="project-link">
+          View live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
         </a>
-        <a href="tel:+919390709949" class="contact-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
-          +91 9390709949
-        </a>
-        <a href="https://linkedin.com/in/atagara-jayanthkumar" target="_blank" class="contact-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          linkedin.com/in/atagara-jayanthkumar
-        </a>
-        <a href="https://github.com/jayanth-kumar-a" target="_blank" class="contact-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          github.com/jayanth-kumar-a
+        <a href="https://github.com/Shettyankith/gyaanyug" target="_blank" class="project-link">
+          Git Repo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
         </a>
       </div>
     </div>
-    <div class="contact-form">
+
+    <div class="project-card">
+      <div class="project-num">07 / Personal Project</div>
+      <div class="project-title">Weather App</div>
+      <p class="project-desc">
+        Developed a weather application providing real-time weather updates with a clean and responsive user interface.
+        Integrated weather APIs and optimized data handling to deliver accurate forecasts and a smooth user experience
+        across devices.</p>
+      <div class="project-tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Javascript</span>
+      </div>
+      <div class="linkDiv">
+        <a href="https://weather-app-rose-beta.vercel.app/" target="_blank" class="project-link">
+          View live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+        <a href="https://github.com/Shettyankith/Weather-App" target="_blank" class="project-link">
+          Git Repo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">08 / Personal Project</div>
+      <div class="project-title">Wedding Invitation</div>
+      <p class="project-desc">
+        Developed a responsive wedding invitation website for my cousin’s wedding, providing event details in an elegant
+        and user-friendly format. Ensured smooth responsiveness and accessibility across different screen sizes and
+        devices.</p>
+      <div class="project-tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">React.js</span>
+      </div>
+      <div class="linkDiv">
+        <a href="https://shettyankith.github.io/Wedding-Invitation/" target="_blank" class="project-link">
+          View live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+        <a href="https://github.com/Shettyankith/Wedding-Invitation" target="_blank" class="project-link">
+          Git Repo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">09 / Personal Project</div>
+      <div class="project-title">KoinX</div>
+      <p class="project-desc">
+        Developed a responsive cryptocurrency dashboard displaying Bitcoin and other crypto-related data. Implemented
+        interactive UI sections, and responsive design for a smooth user experience across devices.</p>
+      <div class="project-tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">React.js</span>
+      </div>
+      <div class="linkDiv">
+        <a href="https://coin-website-phi.vercel.app/" target="_blank" class="project-link">
+          View live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+        <a href="https://github.com/Shettyankith/coin_website" target="_blank" class="project-link">
+          Git Repo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">10 / Personal Project</div>
+      <div class="project-title">Wanderlust Escapes</div>
+      <p class="project-desc">
+        Developed a tourist application with a responsive and user-friendly interface, helping users explore
+        destinations and plan trips efficiently.
+      </p>
+      <div class="project-tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Javascript</span>
+      </div>
+      <div class="linkDiv">
+        <a href="https://shettyankith.github.io/Wanderlust-Escapes/" target="_blank" class="project-link">
+          View live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+        <a href="https://github.com/Shettyankith/Wanderlust-Escapes" target="_blank" class="project-link">
+          Git Repo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">11 / Personal Project</div>
+      <div class="project-title">Analytics</div>
+      <p class="project-desc">
+        Developed a business analytics platform with a clean and responsive interface for visualizing key business
+        metrics.
+      </p>
+      <div class="project-tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">React.js</span>
+      </div>
+      <div class="linkDiv">
+        <a href="https://untitledui-ankith-shettys-projects.vercel.app/" target="_blank" class="project-link">
+          View live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+        <a href="https://github.com/Shettyankith/Untitled-UI" target="_blank" class="project-link">
+          Git Repo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="reveal">
+      <p class="section-label">// 04 — skills</p>
+      <h2 class="section-title">What I Know</h2>
+    </div>
+    <div class="skills-layout reveal" id="skillsLayout">
+      <div class="skills-group">
+        <h3>// technical stack</h3>
+        <div class="skill-bar">
+          <div class="skill-bar-top"><span class="skill-name">Javascript</span><span class="skill-pct">90%</span></div>
+          <div class="bar-track">
+            <div class="bar-fill" data-pct="0.90"></div>
+          </div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-bar-top"><span class="skill-name">Typescript</span><span class="skill-pct">90%</span></div>
+          <div class="bar-track">
+            <div class="bar-fill" data-pct="0.90"></div>
+          </div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-bar-top"><span class="skill-name">React.js</span><span class="skill-pct">85%</span></div>
+          <div class="bar-track">
+            <div class="bar-fill" data-pct="0.85"></div>
+          </div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-bar-top"><span class="skill-name">Next.js</span><span class="skill-pct">80%</span></div>
+          <div class="bar-track">
+            <div class="bar-fill" data-pct="0.80"></div>
+          </div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-bar-top"><span class="skill-name">Java</span><span class="skill-pct">70%</span></div>
+          <div class="bar-track">
+            <div class="bar-fill" data-pct="0.70"></div>
+          </div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-bar-top"><span class="skill-name">PostgreSQL</span><span class="skill-pct">72%</span></div>
+          <div class="bar-track">
+            <div class="bar-fill" data-pct="0.72"></div>
+          </div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-bar-top"><span class="skill-name">GraphQL</span><span class="skill-pct">80%</span></div>
+          <div class="bar-track">
+            <div class="bar-fill" data-pct="0.80"></div>
+          </div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-bar-top"><span class="skill-name">MongoDB</span><span class="skill-pct">70%</span></div>
+          <div class="bar-track">
+            <div class="bar-fill" data-pct="0.70"></div>
+          </div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-bar-top"><span class="skill-name">Git</span><span class="skill-pct">95%</span></div>
+          <div class="bar-track">
+            <div class="bar-fill" data-pct="0.95"></div>
+          </div>
+        </div>
+
+      </div>
+      <div class="skills-group">
+        <h3>// soft skills</h3>
+        <div class="soft-skills">
+          <span class="soft-tag">Problem Solving</span>
+          <span class="soft-tag">Team Collaboration</span>
+          <span class="soft-tag">Communication</span>
+          <span class="soft-tag">Adaptability</span>
+          <span class="soft-tag">Logical Thinking</span>
+          <span class="soft-tag">Quick Learner</span>
+          <span class="soft-tag">Attention to Detail</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="reveal">
+      <p class="section-label">// 05 — contact</p>
+      <h2 class="section-title">Let's Connect</h2>
+    </div>
+    <div class="contact-inner reveal">
+      <div>
+        <p class="contact-text" style="color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:2rem;">Open to
+          full-time roles, freelance projects, and collaborations. Drop me a message and I'll get back to you soon.</p>
+        <div class="contact-links">
+          <a href="mailto:shettyankith2003@gmail.com" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m2 7 10 7 10-7" />
+            </svg>
+            shettyankith2003@gmail.com
+          </a>
+          <a href="tel:+916361589703" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z" />
+            </svg>
+            +91 6361589703
+          </a>
+          <a href="https://www.linkedin.com/in/ankith-shetty-a7587926a/" target="_blank" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+            linkedin.com/in/ankith-shetty-a7587926a
+          </a>
+          <a href="https://github.com/Shettyankith" target="_blank" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            github.com/Shettyankith
+          </a>
+        </div>
+      </div>
+      <!-- <div class="contact-form">
       <input type="text" placeholder="Your name"/>
       <input type="email" placeholder="Your email"/>
       <textarea placeholder="Your message..."></textarea>
       <button class="btn btn-primary" onclick="alert('Message sent! (connect this to a backend or Formspree)')">Send Message</button>
+    </div> -->
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <p>Designed & built by <span>Jayanth Kumar Atagara</span> · 2025</p>
-</footer>
+  <footer>
+    <p>Designed & built by <span>Ankith Shetty</span> · 2026</p>
+  </footer>
 
-<script>
-// cursor
-const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
-document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
+  <script>
+    // cursor
+    const cur = document.getElementById('cursor'), ring = document.getElementById('cursorRing');
+    document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; });
 
-// reveal on scroll
-const reveals=document.querySelectorAll('.reveal');
-const io=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
-},{threshold:0.12});
-reveals.forEach(r=>io.observe(r));
+    // reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => io.observe(r));
 
-// skill bars animate when visible
-const bars=document.querySelectorAll('.bar-fill');
-const barIO=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      bars.forEach(b=>{b.style.transform=`scaleX(${b.dataset.pct})`;});
-      barIO.disconnect();
-    }
-  });
-},{threshold:0.3});
-barIO.observe(document.getElementById('skillsLayout'));
-</script>
+    // skill bars animate when visible
+    const bars = document.querySelectorAll('.bar-fill');
+    const barIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          bars.forEach(b => { b.style.transform = `scaleX(${b.dataset.pct})`; });
+          barIO.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    barIO.observe(document.getElementById('skillsLayout'));
+  </script>
 </body>
+
 </html>
