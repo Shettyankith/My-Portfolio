@@ -8,6 +8,6 @@ A dark, sleek personal portfolio website built with **HTML, CSS, and JavaScript*
 
 ## 🚀 Live Demo
 
-🔗 **[View Live Portfolio](https://Jayanth-kumar-A.github.io/MY-PORTFOLIO/)** — Deployed on GitHub Pages
+🔗 **[View Live Portfolio](https://shettyankith.github.io/My-Portfolio/)** — Deployed on GitHub Pages
 
 ---

@@ -83,6 +83,7 @@
       font-family: 'Syne', sans-serif;
       font-weight: 800;
       font-size: 1.1rem;
+      text-decoration: none;
       letter-spacing: 0.05em;
       color: var(--accent);
     }
@@ -309,6 +310,8 @@
     }
 
     .project-card {
+      display: flex;
+      flex-direction: column;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -697,7 +700,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
+  margin-top: auto !important;
 }
   </style>
 </head>
@@ -707,7 +710,7 @@
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
   <nav>
-    <div class="nav-logo">AS_</div>
+    <a href="/" class="nav-logo">AS_</a>
     <ul class="nav-links">
       <li><a href="#about">about</a></li>
       <li><a href="#projects">projects</a></li>
@@ -726,7 +729,12 @@
       learning.</p>
     <div class="hero-cta">
       <a href="#projects" class="btn btn-primary">View Projects</a>
-      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      <!-- <a href="" class="btn btn-outline">Download CV</a> -->
+      <a href="./assets/Ankith_Full_Stack_CV.pdf"
+   class="btn btn-outline"
+   download>
+   Download CV
+</a>
     </div>
     <div class="hero-scroll">
       <div class="scroll-line"></div>
@@ -879,12 +887,14 @@
             class="tag">Tanstack Query</span><span class="tag">Java</span><span class="tag">Springboot</span><span
             class="tag">PostgreSQL</span>
         </div>
+        <div class="linkDiv">
         <a href="https://zenvoya.ai/" target="_blank" class="project-link">
           View live
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M7 17L17 7M17 7H7M17 7v10" />
           </svg>
         </a>
+        </div>
       </div>
       <div class="project-card">
         <div class="project-num">03 / Company Project</div>
@@ -898,12 +908,14 @@
             class="tag">Tanstack Query</span><span class="tag">Java</span><span class="tag">Springboot</span><span
             class="tag">PostgreSQL</span>
         </div>
+        <div class="linkDiv">
         <a href="https://www.travelbyride.com/" target="_blank" class="project-link">
           View live
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M7 17L17 7M17 7H7M17 7v10" />
           </svg>
         </a>
+        </div>
       </div>
 
       <div class="project-card">
@@ -932,7 +944,6 @@
             </svg>
           </a>
         </div>
-      
     </div>
 
     <div class="project-card">
